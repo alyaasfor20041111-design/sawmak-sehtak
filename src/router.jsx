@@ -4,9 +4,13 @@ import Timer from './pages/Timer'
 import History from './pages/History'
 import Stats from './pages/Stats'
 import Settings from './pages/Settings'
+import Welcome from './pages/Welcome'
+import Plans from './pages/Plans'
 
 export const router = createBrowserRouter(
   [
+    { path: 'welcome', element: <Welcome /> },
+    { path: 'plans', element: <Plans /> },
     {
       element: <AppLayout />,
       children: [

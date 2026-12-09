@@ -1,13 +1,17 @@
 export const STORAGE_KEY = 'sawmak-sehtak'
 
 export const initialState = {
+  onboarded: false,
   plan: { fast: 16, eat: 8 },
+  firstMeal: '12:00',
   active: null,
   history: [],
 }
 
 export function reducer(state, action) {
   switch (action.type) {
+    case 'setPlan':
+      return { ...state, onboarded: true, plan: { fast: action.fast, eat: 24 - action.fast }, firstMeal: action.firstMeal }
     case 'start':
       return state.active ? state : { ...state, active: { start: action.at } }
     case 'end':

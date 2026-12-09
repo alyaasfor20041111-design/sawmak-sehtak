@@ -53,3 +53,8 @@ export const greeting = (timestamp) => (new Date(timestamp).getHours() < 12 ? '�
 export const hoursWord = (n) => (n >= 3 && n <= 10 ? 'ساعات' : 'ساعة')
 
 export const hoursLabel = (n) => `${n} ${hoursWord(n)}`
+
+export function clockToday(hhmm) {
+  const [h, m] = hhmm.split(':').map(Number)
+  return new Date().setHours(h, m, 0, 0)
+}

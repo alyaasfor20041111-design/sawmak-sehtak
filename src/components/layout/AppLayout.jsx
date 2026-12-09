@@ -1,8 +1,12 @@
-import { Outlet } from 'react-router-dom'
+import { Navigate, Outlet } from 'react-router-dom'
 import Sidebar from './Sidebar'
 import BottomNav from './BottomNav'
+import { useFasting } from '../../store/FastingProvider'
 
 export default function AppLayout() {
+  const { state } = useFasting()
+  if (!state.onboarded) return <Navigate to="/welcome" replace />
+
   return (
     <div className="flex min-h-dvh">
       <Sidebar />
