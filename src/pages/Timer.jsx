@@ -1,5 +1,108 @@
+import { IconCheck, IconDroplet } from '@tabler/icons-react'
 import PageHeader from '../components/ui/PageHeader'
+import Chip from '../components/ui/Chip'
+import TimerRing from '../components/timer/TimerRing'
+import TimeCell from '../components/timer/TimeCell'
+import TimerActions from '../components/timer/TimerActions'
+import useNow from '../hooks/useNow'
+import { useFasting } from '../store/FastingProvider'
+import { fastDuration, getStatus, isComplete } from '../utils/fasting'
+import { HOUR, dayLabel, dayPeriod, formatClock, formatDate, formatDuration, formatTime, greeting, hoursLabel, hoursWord, isSameDay } from '../utils/time'
+
+function RingCenter({ status, plan }) {
+  const lines = {
+    idle: ['جاهز للبدء', '00:00', `هدفك ${hoursLabel(plan.fast)}`],
+    fast: ['وقت الصيام', formatClock(status.elapsed), `من أصل ${hoursLabel(plan.fast)}`],
+    eat: ['نافذة الأكل', formatClock(status.remaining), status.remaining > 0 ? 'متبقٍ لبدء الصيام' : 'حان وقت الصيام'],
+  }
+  const [label, value, note] = lines[status.mode]
+
+  return (
+    <>
+      <p className="text-sm text-muted lg:text-lg">{label}</p>
+      <p dir="ltr" className="font-num text-6xl leading-tight lg:text-7xl">{value}</p>
+      <p className="text-sm text-muted lg:text-lg">{note}</p>
+      {status.mode === 'fast' && (
+        <Chip className="mt-3">
+          {status.remaining > 0 ? `متبقٍ ${formatDuration(status.remaining)}` : 'أتممت هدفك'}
+        </Chip>
+      )}
+    </>
+  )
+}
+
+function Cells({ status, plan, now }) {
+  if (status.mode === 'idle') {
+    return (
+      <>
+        <TimeCell label="الصيام" value={plan.fast} note={hoursWord(plan.fast)} />
+        <TimeCell label="الأكل" value={plan.eat} note={hoursWord(plan.eat)} />
+      </>
+    )
+  }
+  const note = (t) => `${dayPeriod(t)}، ${dayLabel(t, now)}`
+  const fast = status.mode === 'fast'
+  return (
+    <>
+      <TimeCell label={fast ? 'بدأ' : 'بدأت'} value={formatTime(status.start)} note={note(status.start)} />
+      <TimeCell label={fast ? 'ينتهي' : 'تنتهي'} value={formatTime(status.end)} note={note(status.end)} />
+    </>
+  )
+}
+
+function Note({ status, now }) {
+  if (status.mode === 'fast') {
+    return (
+      <div className="flex items-center gap-2.5 rounded-3xl border border-line bg-surface p-4 text-sm leading-relaxed">
+        <IconDroplet size={20} stroke={1.8} className="shrink-0 text-muted" />
+        الماء والمشروبات بدون سعرات مسموحة وقت الصيام.
+      </div>
+    )
+  }
+  if (status.mode !== 'eat' || !isSameDay(status.last.end, now)) return null
+
+  const duration = fastDuration(status.last)
+  return isComplete(status.last) ? (
+    <div className="flex items-center gap-2.5 rounded-2xl bg-chip px-4 py-3 text-sm font-medium text-chip-ink">
+      <IconCheck size={20} stroke={2.4} className="shrink-0" />
+      أتممت {hoursLabel(Math.floor(duration / HOUR))} صيام اليوم
+    </div>
+  ) : (
+    <div className="rounded-2xl border border-line px-4 py-3 text-sm text-muted">
+      صمت {formatDuration(duration)} اليوم، أقل من هدفك.
+    </div>
+  )
+}
 
 export default function Timer() {
-  return <PageHeader title="المؤقت" />
+  const now = useNow()
+  const { state, dispatch } = useFasting()
+  const { plan } = state
+  const status = getStatus(state, now)
+  const ringLabel = status.mode === 'eat' ? 'تقدّم نافذة الأكل' : 'تقدّم الصيام'
+  const note = <Note status={status} now={now} />
+
+  return (
+    <>
+      <PageHeader title={greeting(now)} subtitle={formatDate(now)} action={<Chip>خطة {plan.fast}:{plan.eat}</Chip>} />
+      <div className="grid items-start gap-6 lg:grid-cols-[30rem_1fr]">
+        <section className="flex flex-col gap-5 lg:rounded-[2rem] lg:border lg:border-line lg:bg-surface lg:p-7">
+          {status.mode === 'eat' && <div className="lg:hidden">{note}</div>}
+          <TimerRing progress={status.progress ?? 0} mode={status.mode} fastHours={plan.fast} label={ringLabel}>
+            <RingCenter status={status} plan={plan} />
+          </TimerRing>
+          <div className="grid grid-cols-2 gap-3">
+            <Cells status={status} plan={plan} now={now} />
+          </div>
+          {status.mode === 'fast' && <div className="lg:hidden">{note}</div>}
+          <TimerActions
+            status={status}
+            onStart={() => dispatch({ type: 'start', at: Date.now() })}
+            onEnd={() => dispatch({ type: 'end', at: Date.now() })}
+          />
+        </section>
+        <aside className="hidden lg:block">{note}</aside>
+      </div>
+    </>
+  )
 }
