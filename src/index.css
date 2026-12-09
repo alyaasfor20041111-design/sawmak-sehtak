@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f7efec;
+  --surface: #ffffff;
+  --surface-2: #f1e1db;
+  --ink: #2b0a14;
+  --muted: #80606a;
+  --line: rgb(90 20 40 / 0.12);
+  --track: #ebd3ca;
+  --chip: #ebc9b9;
+  --chip-ink: #5a1428;
+  --eat: #c98c78;
+  --accent: linear-gradient(135deg, #8a2a44, #5a1428);
+  --accent-ink: #f7efec;
+  --mark: #5a1428;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #1a060c;
+  --surface: #2a0b16;
+  --surface-2: #3a0b19;
+  --ink: #f7efec;
+  --muted: #c4a4a3;
+  --line: rgb(216 164 143 / 0.18);
+  --track: #3f1220;
+  --chip: #3a0b19;
+  --chip-ink: #ebc9b9;
+  --eat: #8e5a4c;
+  --accent: linear-gradient(135deg, #f1cdbb, #d8a48f 50%, #a8705c);
+  --accent-ink: #3a0b19;
+  --mark: #d8a48f;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-display: "Noto Kufi Arabic", sans-serif;
+  --font-num: "Cormorant Garamond", serif;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-track: var(--track);
+  --color-chip: var(--chip);
+  --color-chip-ink: var(--chip-ink);
+  --color-eat: var(--eat);
+  --color-accent-ink: var(--accent-ink);
+  --color-mark: var(--mark);
+
+  --color-wine: #5a1428;
+  --color-velvet: #3a0b19;
+  --color-rose-gold: #d8a48f;
+  --color-powder: #ebc9b9;
+  --color-pearl: #f7efec;
+  --color-night: #1a060c;
+}
+
+@utility bg-accent {
+  background-image: var(--accent);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
