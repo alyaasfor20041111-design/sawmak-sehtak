@@ -1,8 +1,14 @@
-import { NavLink } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import Logo from '../Logo'
 import { navItems } from '../../data/nav'
+import { planName } from '../../data/plans'
+import { useFasting } from '../../store/FastingProvider'
+import { clockToday, dayPeriod, formatTime } from '../../utils/time'
 
 export default function Sidebar() {
+  const { state } = useFasting()
+  const meal = clockToday(state.firstMeal)
+
   return (
     <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col gap-7 border-l border-line bg-surface px-4 py-7 lg:flex">
       <div className="flex items-center gap-2.5 px-2">
@@ -26,6 +32,13 @@ export default function Sidebar() {
           </NavLink>
         ))}
       </nav>
+      <Link to="/plans" state={{ back: '/' }} className="mt-auto rounded-3xl border border-line bg-bg p-4 transition hover:border-muted">
+        <span className="block text-sm text-muted">خطتك</span>
+        <span className="block font-num text-3xl">{planName(state.plan.fast)}</span>
+        <span className="block text-sm text-muted">
+          أول وجبة {formatTime(meal)} {dayPeriod(meal)}
+        </span>
+      </Link>
     </aside>
   )
 }

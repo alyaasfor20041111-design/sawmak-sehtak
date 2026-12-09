@@ -40,3 +40,12 @@ describe('fasting', () => {
     expect(reducer(initialState, { type: 'end', at: start })).toBe(initialState)
   })
 })
+
+describe('plan', () => {
+  it('saves the chosen plan and finishes onboarding', () => {
+    const state = reducer(initialState, { type: 'setPlan', fast: 18, firstMeal: '13:00' })
+    expect(state.onboarded).toBe(true)
+    expect(state.plan).toEqual({ fast: 18, eat: 6 })
+    expect(state.firstMeal).toBe('13:00')
+  })
+})
