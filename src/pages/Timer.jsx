@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { IconCheck, IconDroplet } from '@tabler/icons-react'
 import PageHeader from '../components/ui/PageHeader'
 import Chip from '../components/ui/Chip'
@@ -6,6 +7,11 @@ import TimeCell from '../components/timer/TimeCell'
 import TimerActions from '../components/timer/TimerActions'
 import useNow from '../hooks/useNow'
 import { useFasting } from '../store/FastingProvider'
+import StatCards from '../components/stats/StatCards'
+import HoursChart from '../components/stats/HoursChart'
+import FastItem from '../components/history/FastItem'
+import { chartBars } from '../utils/chartBars'
+import { fastsSince, rangeStart, streak, summarize } from '../utils/stats'
 import { fastDuration, getStatus, isComplete } from '../utils/fasting'
 import { HOUR, dayLabel, dayPeriod, formatClock, formatDate, formatDuration, formatTime, greeting, hoursLabel, hoursWord, isSameDay } from '../utils/time'
 
@@ -101,7 +107,28 @@ export default function Timer() {
             onEnd={() => dispatch({ type: 'end', at: Date.now() })}
           />
         </section>
-        <aside className="hidden lg:block">{note}</aside>
+        <aside className="hidden flex-col gap-5 lg:flex">
+          {note}
+          {state.history.length > 0 && (
+            <>
+              <StatCards summary={summarize(fastsSince(state.history, rangeStart('week', now)))} streak={streak(state.history, now)} className="xl:grid-cols-4" />
+              <HoursChart title="ساعات الصيام هذا الأسبوع" bars={chartBars('week', state.history, state.active, now)} goal={plan.fast} />
+              <section className="rounded-3xl border border-line bg-surface px-6 pt-5">
+                <div className="flex items-baseline justify-between">
+                  <h2 className="font-medium">آخر الصيامات</h2>
+                  <Link to="/history" className="text-sm text-muted hover:text-ink">
+                    السجل كاملاً ←
+                  </Link>
+                </div>
+                <ul>
+                  {[...state.history].reverse().slice(0, 2).map((fast) => (
+                    <FastItem key={fast.id} fast={fast} />
+                  ))}
+                </ul>
+              </section>
+            </>
+          )}
+        </aside>
       </div>
     </>
   )
