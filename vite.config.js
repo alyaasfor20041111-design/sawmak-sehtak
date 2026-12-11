@@ -19,7 +19,7 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
+      includeAssets: ['favicon.svg', 'apple-touch-icon.png', 'notification-click.js'],
       manifest: {
         name: 'صومك صحتك',
         short_name: 'صومك صحتك',
@@ -39,6 +39,7 @@ export default defineConfig({
       },
       workbox: {
         navigateFallback: 'index.html',
+        importScripts: ['notification-click.js'],
         runtimeCaching: [
           fontCache('google-fonts-css', /^https:\/\/fonts\.googleapis\.com\/.*/),
           fontCache('google-fonts-files', /^https:\/\/fonts\.gstatic\.com\/.*/),

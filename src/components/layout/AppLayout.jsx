@@ -2,9 +2,11 @@ import { Navigate, Outlet } from 'react-router-dom'
 import Sidebar from './Sidebar'
 import BottomNav from './BottomNav'
 import { useFasting } from '../../store/FastingProvider'
+import useReminders from '../../hooks/useReminders'
 
 export default function AppLayout() {
   const { state } = useFasting()
+  useReminders(state)
   if (!state.onboarded) return <Navigate to="/welcome" replace />
 
   return (
