@@ -8,6 +8,10 @@
     <meta name="theme-color" content="#1A060C" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="صومك صحتك" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=IBM+Plex+Sans+Arabic:wght@300;400;500&family=Noto+Kufi+Arabic:wght@700&display=swap" rel="stylesheet" />
@@ -17,8 +21,13 @@
         const saved = localStorage.getItem('theme')
         const dark = saved === 'dark' || ((!saved || saved === 'system') && matchMedia('(prefers-color-scheme: dark)').matches)
         document.documentElement.classList.toggle('dark', dark)
+        const splash = !sessionStorage.getItem('sawmak-splash') && !matchMedia('(prefers-reduced-motion: reduce)').matches
+        document.documentElement.classList.toggle('splash', splash)
       } catch {}
     </script>
+    <style>
+      html.splash, html.splash body { background: #5a1428; }
+    </style>
   </head>
   <body>
     <div id="root"></div>

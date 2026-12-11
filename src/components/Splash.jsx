@@ -2,20 +2,14 @@ import { useEffect, useState } from 'react'
 import Logo from './Logo'
 
 const KEY = 'sawmak-splash'
-
-const shouldShow = () => {
-  try {
-    return !sessionStorage.getItem(KEY) && !matchMedia('(prefers-reduced-motion: reduce)').matches
-  } catch {
-    return false
-  }
-}
+const root = document.documentElement
 
 export default function Splash() {
-  const [show] = useState(shouldShow)
+  const [show] = useState(() => root.classList.contains('splash'))
   const [stage, setStage] = useState(show ? 'in' : 'done')
 
   useEffect(() => {
+    root.classList.remove('splash')
     if (!show) return
     try {
       sessionStorage.setItem(KEY, '1')
