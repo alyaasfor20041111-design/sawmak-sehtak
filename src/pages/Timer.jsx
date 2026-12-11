@@ -118,7 +118,7 @@ export default function Timer() {
       <div className="-mt-3 mb-5">
         <Motivation text={phraseFor(status, now)} />
       </div>
-      <div className="grid items-start gap-6 lg:grid-cols-[30rem_1fr]">
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] xl:grid-cols-[30rem_minmax(0,1fr)]">
         <section className="flex flex-col gap-5 lg:rounded-[2rem] lg:border lg:border-line lg:bg-surface lg:p-7">
           {status.mode === 'eat' && <div className="lg:hidden">{note}</div>}
           <TimerRing progress={status.progress ?? 0} mode={status.mode} fastHours={plan.fast} label={ringLabel}>
