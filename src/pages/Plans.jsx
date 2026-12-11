@@ -25,7 +25,7 @@ export default function Plans() {
   }
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-[52rem] flex-col gap-5 px-5 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] lg:justify-center">
+    <main className="animate-page mx-auto flex min-h-dvh max-w-[52rem] flex-col gap-5 px-5 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] lg:justify-center">
       <div className="hidden items-center gap-2.5 lg:flex">
         <Logo size={40} className="text-mark" />
         <span className="font-display text-lg">صومك صحتك</span>
@@ -35,7 +35,7 @@ export default function Plans() {
         <p className="text-sm text-muted">الرقم الأول ساعات الصيام، والثاني ساعات الأكل. يمكنك تغييرها في أي وقت.</p>
       </header>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      <div className="stagger grid grid-cols-2 gap-3 sm:grid-cols-3">
         {PLANS.map((p) => (
           <PlanCard key={p.fast} title={planName(p.fast)} note={p.note} fast={p.fast} selected={fast === p.fast} onSelect={() => setFast(p.fast)} />
         ))}

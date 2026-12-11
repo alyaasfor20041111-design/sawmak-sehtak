@@ -10,6 +10,8 @@ import { useFasting } from '../store/FastingProvider'
 import { chartBars } from '../utils/chartBars'
 import { RANGES, fastsSince, rangeStart, streak, summarize } from '../utils/stats'
 import { formatMonth } from '../utils/time'
+import Motivation from '../components/timer/Motivation'
+import { streakPhrase } from '../data/motivation'
 
 const CHART_TITLES = { week: 'ساعات الصيام هذا الأسبوع', month: 'ساعات الصيام هذا الشهر' }
 
@@ -41,6 +43,7 @@ export default function Stats() {
       <PageHeader title="الإحصائيات" subtitle="تقدّمك بالأرقام." action={<div className="hidden w-80 lg:block">{tabs}</div>} />
       <div className="flex flex-col gap-5">
         <div className="lg:hidden">{tabs}</div>
+        <Motivation text={streakPhrase(streak(state.history, now))} />
         <StatCards summary={summary} streak={streak(state.history, now)} className="lg:grid-cols-4" />
         {range === 'all' ? (
           <RecordCards summary={summary} className="lg:grid-cols-3" />

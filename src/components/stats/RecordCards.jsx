@@ -9,7 +9,7 @@ export default function RecordCards({ summary, className = '' }) {
   ]
 
   return (
-    <ul className={`grid gap-3 sm:grid-cols-3 ${className}`}>
+    <ul className={`stagger grid gap-3 sm:grid-cols-3 ${className}`}>
       {cards.map((c) => (
         <li key={c.label} className="rounded-3xl border border-line bg-surface p-4">
           <p className="text-sm text-muted">{c.label}</p>

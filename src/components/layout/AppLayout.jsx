@@ -1,4 +1,4 @@
-import { Navigate, Outlet } from 'react-router-dom'
+import { Navigate, Outlet, useLocation } from 'react-router-dom'
 import Sidebar from './Sidebar'
 import BottomNav from './BottomNav'
 import { useFasting } from '../../store/FastingProvider'
@@ -6,6 +6,7 @@ import useReminders from '../../hooks/useReminders'
 
 export default function AppLayout() {
   const { state } = useFasting()
+  const { pathname } = useLocation()
   useReminders(state)
   if (!state.onboarded) return <Navigate to="/welcome" replace />
 
@@ -16,7 +17,9 @@ export default function AppLayout() {
       </a>
       <Sidebar />
       <main id="content" tabIndex={-1} className="min-w-0 flex-1 outline-none px-5 pt-[max(1.5rem,env(safe-area-inset-top))] pb-32 lg:px-8 lg:py-7">
-        <Outlet />
+        <div key={pathname} className="animate-page">
+          <Outlet />
+        </div>
       </main>
       <BottomNav />
     </div>

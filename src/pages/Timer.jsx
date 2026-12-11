@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { IconCheck, IconDroplet, IconPencil } from '@tabler/icons-react'
 import PageHeader from '../components/ui/PageHeader'
@@ -11,6 +11,9 @@ import { useFasting } from '../store/FastingProvider'
 import StatCards from '../components/stats/StatCards'
 import PermissionPrompt from '../components/notifications/PermissionPrompt'
 import EditStartDialog from '../components/timer/EditStartDialog'
+import Motivation from '../components/timer/Motivation'
+import Celebration from '../components/Celebration'
+import { phraseFor } from '../data/motivation'
 import useNotificationPermission from '../hooks/useNotificationPermission'
 import HoursChart from '../components/stats/HoursChart'
 import FastItem from '../components/history/FastItem'
@@ -95,10 +98,19 @@ export default function Timer() {
   const askNow = status.mode === 'fast' && permission === 'default' && !state.notifyAsked
   const closePrompt = () => dispatch({ type: 'notifyAsked' })
   const [editing, setEditing] = useState(false)
+  const [celebrate, setCelebrate] = useState(null)
+  const closeCelebration = useCallback(() => setCelebrate(null), [])
+  const endFast = () => {
+    if (status.remaining <= 0) setCelebrate(Math.floor(status.elapsed / HOUR))
+    dispatch({ type: 'end', at: Date.now() })
+  }
 
   return (
     <>
       <PageHeader title={greeting(now)} subtitle={formatDate(now)} action={<Chip>خطة {plan.fast}:{plan.eat}</Chip>} />
+      <div className="-mt-3 mb-5">
+        <Motivation text={phraseFor(status, now)} />
+      </div>
       <div className="grid items-start gap-6 lg:grid-cols-[30rem_1fr]">
         <section className="flex flex-col gap-5 lg:rounded-[2rem] lg:border lg:border-line lg:bg-surface lg:p-7">
           {status.mode === 'eat' && <div className="lg:hidden">{note}</div>}
@@ -118,7 +130,7 @@ export default function Timer() {
           <TimerActions
             status={status}
             onStart={() => dispatch({ type: 'start', at: Date.now() })}
-            onEnd={() => dispatch({ type: 'end', at: Date.now() })}
+            onEnd={endFast}
           />
         </section>
         <aside aria-label="ملخص الأسبوع" className="hidden flex-col gap-5 lg:flex">
@@ -145,6 +157,7 @@ export default function Timer() {
         </aside>
       </div>
       {editing && <EditStartDialog open onClose={() => setEditing(false)} />}
+      {celebrate !== null && <Celebration hours={celebrate} onClose={closeCelebration} />}
       <PermissionPrompt open={askNow} onAllow={() => requestPermission().then(closePrompt)} onLater={closePrompt} />
     </>
   )

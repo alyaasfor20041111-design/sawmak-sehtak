@@ -13,9 +13,9 @@ export default function Welcome() {
     <main className="flex min-h-dvh flex-col lg:flex-row">
       <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 py-12 text-center lg:max-w-xl lg:bg-[radial-gradient(500px_400px_at_50%_40%,#7a2038,#5a1428_60%,#3a0b19)] lg:text-pearl">
         <div className="grid size-33 place-items-center rounded-[2rem] bg-wine lg:hidden">
-          <Logo size={100} gold />
+          <Logo size={100} gold animated />
         </div>
-        <Logo size={260} gold className="hidden lg:block" />
+        <Logo size={260} gold animated className="hidden lg:block" />
         <h1 className="font-display text-4xl leading-normal lg:text-5xl">صومك صحتك</h1>
         <p className="text-lg text-muted lg:text-xl lg:text-powder">صيامك المتقطع، بالعربي</p>
       </div>
@@ -25,7 +25,7 @@ export default function Welcome() {
           <h2 className="font-display text-4xl leading-normal">أهلاً بك</h2>
           <p className="text-muted">كل ما تحتاجه لصيام متقطع منظّم، في مكان واحد.</p>
         </div>
-        <ul className="flex flex-col gap-4 lg:grid lg:grid-cols-3">
+        <ul className="stagger flex flex-col gap-4 lg:grid lg:grid-cols-3">
           {FEATURES.map(({ icon: Icon, title, text }) => (
             <li key={title} className="flex items-center gap-3.5 lg:flex-col lg:items-start lg:rounded-3xl lg:border lg:border-line lg:bg-surface lg:p-5">
               <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-chip text-chip-ink lg:size-12">
