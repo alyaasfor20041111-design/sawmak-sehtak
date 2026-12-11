@@ -58,3 +58,18 @@ export function clockToday(hhmm) {
   const [h, m] = hhmm.split(':').map(Number)
   return new Date().setHours(h, m, 0, 0)
 }
+
+export const shortPeriod = (timestamp) => (new Date(timestamp).getHours() < 12 ? 'ص' : 'م')
+
+export const startOfDayTs = startOfDay
+
+const monthFormat = new Intl.DateTimeFormat('ar-u-nu-latn', { month: 'long', year: 'numeric' })
+
+export const formatMonth = (timestamp) => monthFormat.format(timestamp)
+
+export function toInputValue(timestamp) {
+  const d = new Date(timestamp)
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`
+}
+
+export const fromInputValue = (value) => (value ? new Date(value).getTime() : NaN)
