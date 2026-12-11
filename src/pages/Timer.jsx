@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { IconCheck, IconDroplet, IconPencil } from '@tabler/icons-react'
+import { IconCheck, IconChevronLeft, IconDroplet, IconPencil } from '@tabler/icons-react'
 import PageHeader from '../components/ui/PageHeader'
 import Chip from '../components/ui/Chip'
 import TimerRing from '../components/timer/TimerRing'
@@ -107,7 +107,14 @@ export default function Timer() {
 
   return (
     <>
-      <PageHeader title={greeting(now)} subtitle={formatDate(now)} action={<Chip>خطة {plan.fast}:{plan.eat}</Chip>} />
+      <PageHeader title={greeting(now)} subtitle={formatDate(now)} action={
+          <Link to="/plans" state={{ back: '/' }} aria-label={`تغيير الخطة، الحالية ${plan.fast}:${plan.eat}`} className="rounded-full transition hover:opacity-80">
+            <Chip>
+              خطة {plan.fast}:{plan.eat}
+              <IconChevronLeft size={14} stroke={2} aria-hidden="true" />
+            </Chip>
+          </Link>
+        } />
       <div className="-mt-3 mb-5">
         <Motivation text={phraseFor(status, now)} />
       </div>
