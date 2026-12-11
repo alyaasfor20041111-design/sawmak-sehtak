@@ -10,7 +10,7 @@ export default function Sidebar() {
   const meal = clockToday(state.firstMeal)
 
   return (
-    <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col gap-7 border-l border-line bg-surface px-4 py-7 lg:flex">
+    <aside aria-label="القائمة الجانبية" className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col gap-7 border-l border-line bg-surface px-4 py-7 lg:flex">
       <div className="flex items-center gap-2.5 px-2">
         <Logo size={42} className="text-mark" />
         <span className="font-display text-xl">صومك صحتك</span>

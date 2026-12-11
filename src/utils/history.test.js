@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { HOUR } from './time'
-import { dayStatus, monthGrid, validateFast, weekDays } from './history'
+import { dayStatus, monthGrid, validateFast, validateStart, weekDays } from './history'
 import { initialState, reducer } from '../store/fasting'
 
 const at = (d, h, m = 0) => new Date(2026, 11, d, h, m).getTime()
@@ -49,5 +49,14 @@ describe('history', () => {
     state = reducer(state, { type: 'deleteFast', id: 'b' })
     expect(state.history.map((f) => f.id)).not.toContain('b')
     expect(state.history.at(-1).end - state.history.at(-1).start).toBe(17 * HOUR)
+  })
+
+  it('checks a new start time for the running fast', () => {
+    expect(validateStart(at(8, 21), history, now)).toBeNull()
+    expect(validateStart(at(9, 8), history, now)).toMatch('المستقبل')
+    expect(validateStart(at(8, 11), history, now)).toMatch('آخر صيام')
+    expect(validateStart(at(1, 11), [], now)).toMatch('ثلاثة أيام')
+    const running = reducer({ ...initialState, active: { start: at(8, 22) } }, { type: 'editStart', at: at(8, 21) })
+    expect(running.active.start).toBe(at(8, 21))
   })
 })

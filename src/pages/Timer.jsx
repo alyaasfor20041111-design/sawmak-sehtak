@@ -1,5 +1,6 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { IconCheck, IconDroplet } from '@tabler/icons-react'
+import { IconCheck, IconDroplet, IconPencil } from '@tabler/icons-react'
 import PageHeader from '../components/ui/PageHeader'
 import Chip from '../components/ui/Chip'
 import TimerRing from '../components/timer/TimerRing'
@@ -9,6 +10,7 @@ import useNow from '../hooks/useNow'
 import { useFasting } from '../store/FastingProvider'
 import StatCards from '../components/stats/StatCards'
 import PermissionPrompt from '../components/notifications/PermissionPrompt'
+import EditStartDialog from '../components/timer/EditStartDialog'
 import useNotificationPermission from '../hooks/useNotificationPermission'
 import HoursChart from '../components/stats/HoursChart'
 import FastItem from '../components/history/FastItem'
@@ -92,6 +94,7 @@ export default function Timer() {
   const [permission, requestPermission] = useNotificationPermission()
   const askNow = status.mode === 'fast' && permission === 'default' && !state.notifyAsked
   const closePrompt = () => dispatch({ type: 'notifyAsked' })
+  const [editing, setEditing] = useState(false)
 
   return (
     <>
@@ -106,13 +109,19 @@ export default function Timer() {
             <Cells status={status} plan={plan} now={now} />
           </div>
           {status.mode === 'fast' && <div className="lg:hidden">{note}</div>}
+          {status.mode === 'fast' && (
+            <button type="button" onClick={() => setEditing(true)} className="-mt-2 flex items-center justify-center gap-1.5 self-center rounded-xl px-3 py-2 text-sm text-muted hover:bg-surface-2 hover:text-ink">
+              <IconPencil size={16} stroke={1.8} aria-hidden="true" />
+              تعديل وقت البدء
+            </button>
+          )}
           <TimerActions
             status={status}
             onStart={() => dispatch({ type: 'start', at: Date.now() })}
             onEnd={() => dispatch({ type: 'end', at: Date.now() })}
           />
         </section>
-        <aside className="hidden flex-col gap-5 lg:flex">
+        <aside aria-label="ملخص الأسبوع" className="hidden flex-col gap-5 lg:flex">
           {note}
           {state.history.length > 0 && (
             <>
@@ -135,6 +144,7 @@ export default function Timer() {
           )}
         </aside>
       </div>
+      {editing && <EditStartDialog open onClose={() => setEditing(false)} />}
       <PermissionPrompt open={askNow} onAllow={() => requestPermission().then(closePrompt)} onLater={closePrompt} />
     </>
   )

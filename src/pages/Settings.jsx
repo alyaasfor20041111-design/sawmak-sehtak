@@ -58,7 +58,7 @@ export default function Settings() {
           </SettingsGroup>
         </div>
 
-        <aside className="hidden lg:block">
+        <aside aria-label="عن التطبيق" className="hidden lg:block">
           <h2 className="mb-2 px-1 text-sm text-muted">عن التطبيق</h2>
           <AboutCard />
         </aside>

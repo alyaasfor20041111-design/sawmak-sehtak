@@ -37,3 +37,11 @@ export function validateFast(fast, history, active, now) {
   if (history.some((f) => f.id !== fast.id && overlaps(f, fast))) return 'يتداخل مع صيام آخر في السجل.'
   return null
 }
+
+export function validateStart(start, history, now) {
+  if (Number.isNaN(start)) return 'أدخل وقت البداية.'
+  if (start > now) return 'لا يمكن أن يبدأ الصيام في المستقبل.'
+  if (now - start > 3 * DAY) return 'وقت البداية أقدم من ثلاثة أيام، تأكد من التاريخ.'
+  if (history.some((f) => start < f.end)) return 'يتداخل مع آخر صيام في السجل.'
+  return null
+}
