@@ -16,6 +16,8 @@
   --accent: linear-gradient(135deg, #8a2a44, #5a1428);
   --accent-ink: #f7efec;
   --mark: #5a1428;
+  --thumb: linear-gradient(180deg, #8a2a44, #5a1428);
+  --thumb-solid: #7a2038;
   color-scheme: light;
 }
 
@@ -33,6 +35,8 @@
   --accent: linear-gradient(135deg, #f1cdbb, #d8a48f 50%, #a8705c);
   --accent-ink: #3a0b19;
   --mark: #d8a48f;
+  --thumb: linear-gradient(180deg, #f1cdbb, #d8a48f 50%, #a8705c);
+  --thumb-solid: #d8a48f;
   color-scheme: dark;
 }
 
@@ -60,6 +64,36 @@
   --color-powder: #ebc9b9;
   --color-pearl: #f7efec;
   --color-night: #1a060c;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid var(--bg);
+  border-radius: 999px;
+  background: var(--thumb);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  border-width: 1px;
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--bg);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: var(--thumb-solid) var(--bg);
+    scrollbar-width: thin;
+  }
 }
 
 @utility bg-accent {
