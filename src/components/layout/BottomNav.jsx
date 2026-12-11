@@ -11,7 +11,7 @@ export default function BottomNav() {
         <NavLink
           key={to}
           to={to}
-          end
+          end={to === '/'}
           className={({ isActive }) =>
             `flex min-w-16 flex-col items-center gap-1 text-xs transition-colors ${isActive ? 'font-medium text-ink' : 'text-muted'}`
           }

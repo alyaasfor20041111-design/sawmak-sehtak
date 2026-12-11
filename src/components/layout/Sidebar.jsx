@@ -20,7 +20,7 @@ export default function Sidebar() {
           <NavLink
             key={to}
             to={to}
-            end
+            end={to === '/'}
             className={({ isActive }) =>
               `flex items-center gap-3 rounded-2xl px-3.5 py-3 transition-colors ${
                 isActive ? 'bg-chip font-medium text-chip-ink' : 'text-muted hover:bg-surface-2 hover:text-ink'
