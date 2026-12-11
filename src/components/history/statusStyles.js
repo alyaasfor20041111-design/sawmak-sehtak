@@ -2,8 +2,8 @@ export const STATUS_STYLES = {
   done: 'bg-accent font-medium text-accent-ink',
   short: 'border-2 border-dashed border-eat',
   today: 'border-2 border-mark font-medium',
-  empty: 'text-muted',
-  future: 'text-muted opacity-50',
+  empty: '',
+  future: 'text-muted',
 }
 
 export const STATUS_LABELS = {

@@ -16,6 +16,8 @@ export function reducer(state, action) {
       return { ...state, onboarded: true, plan: { fast: action.fast, eat: 24 - action.fast }, firstMeal: action.firstMeal }
     case 'start':
       return state.active ? state : { ...state, active: { start: action.at } }
+    case 'editStart':
+      return state.active ? { ...state, active: { start: action.at } } : state
     case 'end':
       if (!state.active) return state
       return {

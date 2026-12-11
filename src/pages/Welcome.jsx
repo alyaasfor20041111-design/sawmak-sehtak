@@ -10,7 +10,7 @@ const FEATURES = [
 
 export default function Welcome() {
   return (
-    <div className="flex min-h-dvh flex-col lg:flex-row">
+    <main className="flex min-h-dvh flex-col lg:flex-row">
       <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 py-12 text-center lg:max-w-xl lg:bg-[radial-gradient(500px_400px_at_50%_40%,#7a2038,#5a1428_60%,#3a0b19)] lg:text-pearl">
         <div className="grid size-33 place-items-center rounded-[2rem] bg-wine lg:hidden">
           <Logo size={100} gold />
@@ -49,6 +49,6 @@ export default function Welcome() {
           بياناتك محفوظة على جهازك فقط
         </p>
       </div>
-    </div>
+    </main>
   )
 }

@@ -25,7 +25,7 @@ export default function Plans() {
   }
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-[52rem] flex-col gap-5 px-5 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] lg:justify-center">
+    <main className="mx-auto flex min-h-dvh max-w-[52rem] flex-col gap-5 px-5 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] lg:justify-center">
       <div className="hidden items-center gap-2.5 lg:flex">
         <Logo size={40} className="text-mark" />
         <span className="font-display text-lg">صومك صحتك</span>
@@ -85,6 +85,6 @@ export default function Plans() {
           setDialog(false)
         }}
       />
-    </div>
+    </main>
   )
 }
