@@ -29,6 +29,8 @@ export function reducer(state, action) {
       const fast = { ...action.fast, id: action.fast.id ?? String(action.fast.start) }
       return { ...state, history: [...others, fast].sort((a, b) => a.start - b.start) }
     }
+    case 'reset':
+      return initialState
     case 'deleteFast':
       return { ...state, history: state.history.filter((f) => f.id !== action.id) }
     default:

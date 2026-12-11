@@ -6,6 +6,7 @@ import Stats from './pages/Stats'
 import Settings from './pages/Settings'
 import Welcome from './pages/Welcome'
 import Plans from './pages/Plans'
+import About from './pages/About'
 
 export const router = createBrowserRouter(
   [
@@ -18,6 +19,7 @@ export const router = createBrowserRouter(
         { path: 'history', element: <History /> },
         { path: 'stats', element: <Stats /> },
         { path: 'settings', element: <Settings /> },
+        { path: 'settings/about', element: <About /> },
         { path: '*', element: <Navigate to="/" replace /> },
       ],
     },
