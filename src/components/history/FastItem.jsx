@@ -22,9 +22,11 @@ export default function FastItem({ fast, onEdit }) {
           <span className="rounded-full border border-line px-3 py-1 text-xs whitespace-nowrap text-muted sm:py-1.5 sm:text-sm">لم يكتمل</span>
         )}
       </div>
-      <button type="button" onClick={() => onEdit(fast)} aria-label={`تعديل صيام ${formatDate(fast.end)}`} className="grid size-10 shrink-0 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-ink">
-        <IconPencil size={18} stroke={1.8} />
-      </button>
+      {onEdit && (
+        <button type="button" onClick={() => onEdit(fast)} aria-label={`تعديل صيام ${formatDate(fast.end)}`} className="grid size-10 shrink-0 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-ink">
+          <IconPencil size={18} stroke={1.8} />
+        </button>
+      )}
     </li>
   )
 }
