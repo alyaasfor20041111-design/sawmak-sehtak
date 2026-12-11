@@ -11,7 +11,7 @@ export default function StatCards({ summary, streak, className = '' }) {
   ]
 
   return (
-    <ul className={`grid grid-cols-2 gap-3 ${className}`}>
+    <ul className={`stagger grid grid-cols-2 gap-3 ${className}`}>
       {cards.map(({ icon: Icon, value, label }) => (
         <li key={label} className="rounded-3xl border border-line bg-surface p-4">
           <Icon size={20} stroke={1.8} className="text-muted" aria-hidden="true" />

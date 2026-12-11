@@ -42,7 +42,7 @@ export default function History() {
             <MonthCalendar history={state.history} now={now} />
           </div>
           <section aria-label="الصيامات" className="rounded-3xl border border-line bg-surface px-4 lg:px-6">
-            <ul>
+            <ul className="stagger">
               {fasts.map((fast) => (
                 <FastItem key={fast.id} fast={fast} onEdit={(f) => setDialog({ fast: f })} />
               ))}

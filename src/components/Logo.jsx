@@ -2,7 +2,7 @@ import { useId } from 'react'
 
 const TICKS = Array.from({ length: 24 }, (_, i) => i)
 
-export default function Logo({ size = 48, gold = false, className = '' }) {
+export default function Logo({ size = 48, gold = false, animated = false, className = '' }) {
   const id = useId()
   const fill = gold ? `url(#${id})` : 'currentColor'
 
@@ -28,9 +28,13 @@ export default function Logo({ size = 48, gold = false, className = '' }) {
             rx="1.7"
             opacity={i < 16 ? 1 : 0.28}
             transform={`rotate(${i * 15})`}
+            className={animated ? 'ring-tick' : undefined}
+            style={animated ? { animationDelay: `${i * 35}ms` } : undefined}
           />
         ))}
-        <path d="M0 0V-23" stroke={fill} strokeWidth="3.4" strokeLinecap="round" transform="rotate(232.5)" />
+        <g className={animated ? 'splash-hand' : undefined}>
+          <path d="M0 0V-23" stroke={fill} strokeWidth="3.4" strokeLinecap="round" transform="rotate(232.5)" />
+        </g>
         <circle r="4" />
       </g>
     </svg>

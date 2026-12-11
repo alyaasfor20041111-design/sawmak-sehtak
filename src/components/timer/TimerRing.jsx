@@ -17,7 +17,7 @@ function Arc({ stroke, progress, className = '' }) {
       strokeDasharray={LENGTH}
       strokeDashoffset={LENGTH * (1 - progress)}
       transform="rotate(-90 100 100)"
-      className={`transition-[stroke-dashoffset] duration-700 ${className}`}
+      className={`ring-arc transition-[stroke-dashoffset] duration-700 ${className}`}
     />
   )
 }
@@ -58,6 +58,8 @@ export default function TimerRing({ progress, mode, fastHours, label, children }
               rx="1.3"
               opacity={lit(i) ? 0.95 : 0.25}
               transform={`rotate(${i * 15})`}
+              className="ring-tick"
+              style={{ animationDelay: `${i * 25}ms` }}
             />
           ))}
         </g>
