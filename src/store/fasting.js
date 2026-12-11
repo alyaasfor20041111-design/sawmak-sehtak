@@ -6,6 +6,8 @@ export const initialState = {
   firstMeal: '12:00',
   active: null,
   history: [],
+  notifications: { start: true, end: true, before: false },
+  notifyAsked: false,
 }
 
 export function reducer(state, action) {
@@ -29,6 +31,10 @@ export function reducer(state, action) {
       const fast = { ...action.fast, id: action.fast.id ?? String(action.fast.start) }
       return { ...state, history: [...others, fast].sort((a, b) => a.start - b.start) }
     }
+    case 'setNotification':
+      return { ...state, notifications: { ...state.notifications, [action.key]: action.value } }
+    case 'notifyAsked':
+      return { ...state, notifyAsked: true }
     case 'reset':
       return initialState
     case 'deleteFast':

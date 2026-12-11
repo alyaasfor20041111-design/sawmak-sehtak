@@ -6,6 +6,7 @@ import Segmented from '../components/ui/Segmented'
 import { SettingsGroup, SettingsRow } from '../components/settings/SettingsGroup'
 import AboutCard from '../components/settings/AboutCard'
 import ResetDialog from '../components/settings/ResetDialog'
+import NotificationSettings from '../components/notifications/NotificationSettings'
 import useTheme from '../hooks/useTheme'
 import { useFasting } from '../store/FastingProvider'
 import { planName } from '../data/plans'
@@ -41,6 +42,8 @@ export default function Settings() {
             <SettingsRow as={Link} to="/plans" state={{ back: '/settings' }} icon={IconLayoutGrid} label="الخطة" value={<><span className="font-num text-xl">{planName(state.plan.fast)}</span>{chevron}</>} />
             <SettingsRow as={Link} to="/plans" state={{ back: '/settings' }} icon={IconClock} label="وقت أول وجبة" value={<><span className="font-num text-xl">{formatTime(meal)}</span><span className="text-sm text-muted">{dayPeriod(meal)}</span>{chevron}</>} />
           </SettingsGroup>
+
+          <NotificationSettings />
 
           <section className="flex flex-col gap-2">
             <h2 className="px-1 text-sm text-muted">المظهر</h2>

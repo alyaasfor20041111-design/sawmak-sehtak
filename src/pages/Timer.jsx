@@ -8,6 +8,8 @@ import TimerActions from '../components/timer/TimerActions'
 import useNow from '../hooks/useNow'
 import { useFasting } from '../store/FastingProvider'
 import StatCards from '../components/stats/StatCards'
+import PermissionPrompt from '../components/notifications/PermissionPrompt'
+import useNotificationPermission from '../hooks/useNotificationPermission'
 import HoursChart from '../components/stats/HoursChart'
 import FastItem from '../components/history/FastItem'
 import { chartBars } from '../utils/chartBars'
@@ -87,6 +89,9 @@ export default function Timer() {
   const status = getStatus(state, now)
   const ringLabel = status.mode === 'eat' ? 'تقدّم نافذة الأكل' : 'تقدّم الصيام'
   const note = <Note status={status} now={now} />
+  const [permission, requestPermission] = useNotificationPermission()
+  const askNow = status.mode === 'fast' && permission === 'default' && !state.notifyAsked
+  const closePrompt = () => dispatch({ type: 'notifyAsked' })
 
   return (
     <>
@@ -130,6 +135,7 @@ export default function Timer() {
           )}
         </aside>
       </div>
+      <PermissionPrompt open={askNow} onAllow={() => requestPermission().then(closePrompt)} onLater={closePrompt} />
     </>
   )
 }
