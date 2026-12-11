@@ -24,6 +24,13 @@ export function reducer(state, action) {
           { id: String(state.active.start), start: state.active.start, end: action.at, goal: state.plan.fast },
         ],
       }
+    case 'saveFast': {
+      const others = state.history.filter((f) => f.id !== action.fast.id)
+      const fast = { ...action.fast, id: action.fast.id ?? String(action.fast.start) }
+      return { ...state, history: [...others, fast].sort((a, b) => a.start - b.start) }
+    }
+    case 'deleteFast':
+      return { ...state, history: state.history.filter((f) => f.id !== action.id) }
     default:
       return state
   }
